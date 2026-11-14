@@ -1,0 +1,393 @@
+{
+  "pole": {
+    "ddProvozniUtvar": {
+      "id": "ddProvozniUtvar",
+      "popisek": "Určeno pro provozní útvar:",
+      "typ": "vyber",
+      "povinne": true,
+      "prvekXml": "utvar",
+      "hodnoty": [
+        {
+          "kod": "PR",
+          "nazev": "Praha"
+        },
+        {
+          "kod": "BR",
+          "nazev": "Brno"
+        },
+        {
+          "kod": "HK",
+          "nazev": "Hradec Králové"
+        },
+        {
+          "kod": "OS",
+          "nazev": "Ostrava"
+        }
+      ]
+    },
+    "jmeno": {
+      "id": "jmeno",
+      "popisek": "Jméno:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "jmeno",
+      "minDelka": 1,
+      "maxDelka": 50
+    },
+    "prijmeni": {
+      "id": "prijmeni",
+      "popisek": "Příjmení:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "prijmeni",
+      "minDelka": 1,
+      "maxDelka": 50
+    },
+    "rodneCislo": {
+      "id": "rodneCislo",
+      "popisek": "Rodné číslo:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "rodneCislo",
+      "minDelka": 9,
+      "maxDelka": 11,
+      "vzor": "^\\d{6}/?\\d{3,4}$"
+    },
+    "ddUcty": {
+      "id": "ddUcty",
+      "popisek": "Účty:",
+      "typ": "vyber",
+      "povinne": true,
+      "prvekXml": "ucty",
+      "hodnoty": [
+        {
+          "kod": "jeden",
+          "nazev": "k účtu č.:"
+        },
+        {
+          "kod": "vice",
+          "nazev": "k účtům č.:"
+        }
+      ]
+    },
+    "ucet1": {
+      "id": "ucet1",
+      "popisek": "Číslo účtu",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "cisloUctu",
+      "minDelka": 7,
+      "maxDelka": 21,
+      "vzor": "^(\\d{1,6}-)?\\d{2,10}/\\d{4}$"
+    },
+    "ucet2": {
+      "id": "ucet2",
+      "popisek": "Číslo účtu 2",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "cisloUctu",
+      "minDelka": 7,
+      "maxDelka": 21,
+      "vzor": "^(\\d{1,6}-)?\\d{2,10}/\\d{4}$"
+    },
+    "ucet3": {
+      "id": "ucet3",
+      "popisek": "Číslo účtu 3",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "cisloUctu",
+      "minDelka": 7,
+      "maxDelka": 21,
+      "vzor": "^(\\d{1,6}-)?\\d{2,10}/\\d{4}$"
+    },
+    "ucet4": {
+      "id": "ucet4",
+      "popisek": "Číslo účtu 4",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "cisloUctu",
+      "minDelka": 7,
+      "maxDelka": 21,
+      "vzor": "^(\\d{1,6}-)?\\d{2,10}/\\d{4}$"
+    },
+    "txtZAD01_1": {
+      "id": "txtZAD01_1",
+      "popisek": "Klient tímto žádá o aktivaci internetového bankovnictví pro výše uvedené účty vedené pod",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    },
+    "idKlienta": {
+      "id": "idKlienta",
+      "popisek": "Identifikační kód klienta:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "idKlienta",
+      "popisekZa": "Rozsah oprávnění pro Klienta i další osoby (dále jen „Uživatel“) stanoví Klient u každého Uživatele zvlášť v dokumentu Uživatelské oprávnění.",
+      "minDelka": 4,
+      "maxDelka": 4,
+      "vzor": "^[A-Z]\\d{3}$"
+    },
+    "txtZAD01_2": {
+      "id": "txtZAD01_2",
+      "popisek": "Klient stanoví následující způsob autorizace Dávek s příkazy v XYZ internetovém bankovnictví:",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    },
+    "zpusobAutorizace": {
+      "id": "zpusobAutorizace",
+      "popisek": "Způsob autorizace",
+      "typ": "radio",
+      "povinne": true,
+      "prvekXml": "zpusobAutorizace",
+      "hodnoty": [
+        {
+          "kod": "smsNeboPodpis",
+          "nazev": "Pouze Autorizačním SMS kódem, nebo elektronickým podpisem a Autorizačním SMS kódem."
+        },
+        {
+          "kod": "podpisSms",
+          "nazev": "elektronickým podpisem a Autorizačním SMS kódem."
+        }
+      ]
+    },
+    "txtZAD01_3": {
+      "id": "txtZAD01_3",
+      "popisek": "Autorizačním SMS kódem (bez elektronického podpisu) můžete autorizovat příkazy pouze do výše denního limitu. Výši denního limitu naleznete v internetovém bankovnictví XYZ v nastavení klienta.",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    },
+    "datum": {
+      "id": "datum",
+      "popisek": "Datum:",
+      "typ": "datum",
+      "povinne": true,
+      "prvekXml": "datumVyplneni"
+    },
+    "nazevKlienta": {
+      "id": "nazevKlienta",
+      "popisek": "Název klienta:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "nazevKlienta",
+      "maxDelka": 140
+    },
+    "pro": {
+      "id": "pro",
+      "popisek": "Pro:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "pro",
+      "maxDelka": 140
+    },
+    "ico": {
+      "id": "ico",
+      "popisek": "IČO:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "ico",
+      "minDelka": 8,
+      "maxDelka": 8,
+      "vzor": "^\\d{8}$"
+    },
+    "txtZAD02_1": {
+      "id": "txtZAD02_1",
+      "popisek": "Žádám o zablokování mobilního telefonu",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    },
+    "prihlasovani": {
+      "id": "prihlasovani",
+      "popisek": "pro přihlašování do XYZ",
+      "typ": "vyber",
+      "povinne": true,
+      "prvekXml": "prihlasovani",
+      "hodnoty": [
+        {
+          "kod": "cislo",
+          "nazev": "Číslo"
+        },
+        {
+          "kod": "uzivatele",
+          "nazev": "Uživatele"
+        }
+      ]
+    },
+    "telCislo": {
+      "id": "telCislo",
+      "popisek": "Telefonní číslo:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "cislo",
+      "minDelka": 9,
+      "maxDelka": 13
+    },
+    "denniLimit": {
+      "id": "denniLimit",
+      "popisek": "Žádám o změnu výše denního limitu na:",
+      "typ": "text",
+      "povinne": true,
+      "prvekXml": "denniLimit",
+      "vzor": "^([1-9]\\d{0,4}|[12]\\d{5}|300000)$"
+    },
+    "txtZAD03_1": {
+      "id": "txtZAD03_1",
+      "popisek": "maximálně 300 000 Kč",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    }
+  },
+  "tiskopisy": {
+    "ZAD01": {
+      "kod": "ZAD01",
+      "nazev": "Nastavení XYZ internetového bankovnictví klienta",
+      "vydani": "prosinec 2026",
+      "vysvetlivkyUrl": "https://example.com/vysvetlivky/ZAD01",
+      "pole": [
+        {
+          "poleId": "ddProvozniUtvar"
+        },
+        {
+          "poleId": "jmeno"
+        },
+        {
+          "poleId": "prijmeni"
+        },
+        {
+          "poleId": "rodneCislo"
+        },
+        {
+          "poleId": "ddUcty"
+        },
+        {
+          "poleId": "ucet1"
+        },
+        {
+          "poleId": "ucet2",
+          "zobrazitPokud": {
+            "poleId": "ddUcty",
+            "hodnota": "vice"
+          }
+        },
+        {
+          "poleId": "ucet3",
+          "zobrazitPokud": {
+            "poleId": "ddUcty",
+            "hodnota": "vice"
+          }
+        },
+        {
+          "poleId": "ucet4",
+          "zobrazitPokud": {
+            "poleId": "ddUcty",
+            "hodnota": "vice"
+          }
+        },
+        {
+          "poleId": "txtZAD01_1"
+        },
+        {
+          "poleId": "idKlienta"
+        },
+        {
+          "poleId": "txtZAD01_2"
+        },
+        {
+          "poleId": "zpusobAutorizace"
+        },
+        {
+          "poleId": "txtZAD01_3",
+          "zobrazitPokud": {
+            "poleId": "zpusobAutorizace",
+            "hodnota": "smsNeboPodpis"
+          }
+        },
+        {
+          "poleId": "datum"
+        }
+      ]
+    },
+    "ZAD02": {
+      "kod": "ZAD02",
+      "nazev": "Žádost o zablokování mobilního telefonu pro přihlašování do XYZ",
+      "vydani": "prosinec 2026",
+      "vysvetlivkyUrl": "https://example.com/vysvetlivky/ZAD02",
+      "pole": [
+        {
+          "poleId": "ddProvozniUtvar"
+        },
+        {
+          "poleId": "nazevKlienta"
+        },
+        {
+          "poleId": "pro"
+        },
+        {
+          "poleId": "ico"
+        },
+        {
+          "poleId": "idKlienta"
+        },
+        {
+          "poleId": "txtZAD02_1"
+        },
+        {
+          "poleId": "prihlasovani"
+        },
+        {
+          "poleId": "telCislo",
+          "zobrazitPokud": {
+            "poleId": "prihlasovani",
+            "hodnota": "cislo"
+          }
+        },
+        {
+          "poleId": "jmeno",
+          "zobrazitPokud": {
+            "poleId": "prihlasovani",
+            "hodnota": "uzivatele"
+          }
+        },
+        {
+          "poleId": "datum"
+        }
+      ]
+    },
+    "ZAD03": {
+      "kod": "ZAD03",
+      "nazev": "Žádost o změnu denního limitu",
+      "vydani": "prosinec 2026",
+      "vysvetlivkyUrl": "https://example.com/vysvetlivky/ZAD03",
+      "pole": [
+        {
+          "poleId": "ddProvozniUtvar"
+        },
+        {
+          "poleId": "jmeno"
+        },
+        {
+          "poleId": "prijmeni"
+        },
+        {
+          "poleId": "rodneCislo"
+        },
+        {
+          "poleId": "idKlienta"
+        },
+        {
+          "poleId": "denniLimit"
+        },
+        {
+          "poleId": "txtZAD03_1"
+        },
+        {
+          "poleId": "datum"
+        }
+      ]
+    }
+  }
+}

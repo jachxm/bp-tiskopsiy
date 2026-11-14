@@ -1,0 +1,7 @@
+﻿kod;poleId;zobrazitPokud
+ZAD01;ucet2;ddUcty=vice
+ZAD01;ucet3;ddUcty=vice
+ZAD01;ucet4;ddUcty=vice
+ZAD01;txtZAD01_3;zpusobAutorizace=smsNeboPodpis
+ZAD02;jmeno;prihlasovani=uzivatele
+ZAD02;telCislo;prihlasovani=cislo

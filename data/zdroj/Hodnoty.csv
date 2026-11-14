@@ -1,0 +1,11 @@
+﻿poleId;kod;nazev;poradi
+ddProvozniUtvar;PR;Praha;1
+ddProvozniUtvar;BR;Brno;2
+ddProvozniUtvar;HK;Hradec Králové;3
+ddProvozniUtvar;OS;Ostrava;4
+ddUcty;jeden;k účtu č.:;1
+ddUcty;vice;k účtům č.:;2
+zpusobAutorizace;smsNeboPodpis;Pouze Autorizačním SMS kódem, nebo elektronickým podpisem a Autorizačním SMS kódem.;1
+zpusobAutorizace;podpisSms;elektronickým podpisem a Autorizačním SMS kódem.;2
+prihlasovani;cislo;Číslo;1
+prihlasovani;uzivatele;Uživatele;2
