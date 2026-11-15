@@ -1,0 +1,60 @@
+const http = require('http');
+const path = require('path');
+const fs = require('fs');
+
+const TYPY = {
+".html": "text/html; charset=utf-8",
+".css": "text/css; charset=utf-8",
+".js": "text/javascript; charset=utf-8",
+}
+
+const SLOZKA_PUBLIC = path.join(__dirname, '..', 'public');
+const SOUBOR_CISELNKU = path.join(__dirname, '..','data', 'ciselnik.json');
+
+
+
+const server = http.createServer((req, res) => {
+    console.log(req.method, req.url);
+    const adresa = new URL(req.url, 'http://localhost').pathname;
+if (adresa === '/api/ciselnik'){
+fs.readFile(SOUBOR_CISELNKU, (err, data) => {
+if (err) {
+    console.log(err);
+    res.writeHead(500);
+    res.end("Číselník nelze načíst");
+    return;
+}
+    console.log('Číselník načten');   
+    console.log('Hledám soubor:', SOUBOR_CISELNKU);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(data);
+});
+return;
+}
+
+const nazev = adresa === '/' ? 'index.html' : adresa;
+const cesta = path.join(SLOZKA_PUBLIC, nazev);
+if (!cesta.startsWith(SLOZKA_PUBLIC + path.sep)) {
+    res.writeHead(403);
+    res.end("Zakázáno");
+    return;
+}
+
+fs.readFile(cesta, (err, data) => {
+    if (err) {
+        res.writeHead(404);
+        console.log('Soubor nenalezen:', cesta);
+        res.end("Nenalezeno");
+        return;
+    }
+    const typ = TYPY[path.extname(cesta)] || "application/octet-stream";
+    console.log('Odesílám soubor:', cesta, 'typ:', typ);
+    res.writeHead(200, { 'Content-Type': typ });
+    res.end(data);
+});
+});
+
+
+server.listen(3000, () => {
+    console.log('Server běží na http://localhost:3000, ahoj');
+});

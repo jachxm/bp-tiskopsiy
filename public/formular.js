@@ -1,0 +1,134 @@
+console.log("formular.js načten");
+const kod = new URLSearchParams(window.location.search).get('kod');
+
+//funkce vykreslí formulář podle kódu tiskopisu
+function vykresliTiskopis(ciselnik, tiskopis) {
+    document.getElementById('nazev_tiskopisu').textContent = tiskopis.nazev;
+    const formular = document.getElementById('formular');
+    
+for (const polozka of tiskopis.pole) {
+    const pole = ciselnik.pole[polozka.poleId];
+    const radek = document.createElement('div');
+    radek.id = "radek_" +  pole.id;
+
+    if (pole.typ === 'text') {
+
+        const label = document.createElement('label');
+        label.textContent = pole.popisek + " ";
+        label.htmlFor = pole.id;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = pole.id;
+        
+        radek.appendChild(label);
+        radek.appendChild(input);
+        pridejPopisekZa(radek, pole);
+    }
+
+    if (pole.typ === 'vyber') {
+        const label = document.createElement('label');
+        label.textContent = pole.popisek + " ";
+        label.htmlFor = pole.id;
+
+        const select = document.createElement('select');
+        
+        const vyzva = document.createElement('option');
+        vyzva.value = '';
+        vyzva.textContent = 'Vyberte…';
+        select.appendChild(vyzva);
+
+        select.id = pole.id;
+         console.log("Vytvářím select pro pole:", pole.id, "s možnostmi:", pole.hodnoty);
+        for (const moznost of pole.hodnoty) {
+            const option = document.createElement('option');
+            option.value = moznost.kod;
+            option.textContent = moznost.nazev;
+            select.appendChild(option);
+        }
+
+        radek.appendChild(label);
+        radek.appendChild(select);
+        pridejPopisekZa(radek, pole);
+    }
+    
+    if (pole.typ === 'radio') {
+        
+        const popisek = document.createElement('div');
+        popisek.textContent = pole.popisek;
+        radek.appendChild(popisek);
+        for (const moznost of pole.hodnoty) {
+        const id = pole.id + '_' + moznost.kod;
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = pole.id;
+        radio.id = id;
+        radio.value = moznost.kod;    
+        
+        const label = document.createElement('label');
+        label.textContent = moznost.nazev;
+        label.htmlFor = id;
+
+        const volba = document.createElement('div');
+        volba.appendChild(radio);
+        volba.appendChild(label);
+        radek.appendChild(volba);
+    }        
+    }
+
+    if (pole.typ === 'popis') {
+        // Přidá popisek pod pole
+        const popisek = document.createElement('div');
+        popisek.textContent = pole.popisek;
+        radek.appendChild(popisek);
+    }
+    formular.appendChild(radek);
+}
+}
+
+// kontroluje podmínky pro zobrazení polí a aktualizuje jejich viditelnost
+function aktualizujPodminky(tiskopis) {
+  for (const pole of tiskopis.pole) {
+    if (pole.zobrazitPokud) {
+      const potrebna = pole.zobrazitPokud.hodnota;
+      const aktualni = hodnotaPole(pole.zobrazitPokud.poleId);
+      document.getElementById("radek_" + pole.poleId).hidden = (aktualni !== potrebna);
+    }
+  }
+}
+
+//získá hodnotu pole podle jeho id, pro textové a select pole vrací hodnotu, pro radio vrací hodnotu vybraného radio buttonu
+function hodnotaPole(poleId) {
+  const prvek = document.getElementById(poleId);
+  if (prvek) return prvek.value;
+
+  const vybrane = document.querySelector('input[name="' + poleId + '"]:checked');
+  return vybrane ? vybrane.value : '';
+}
+
+//Pokud má pole poisek za, tak se přidá
+function pridejPopisekZa(radek,pole){
+    if (!pole.popisekZa) return;
+    const za = document.createElement('span');
+    za.textContent = " " + pole.popisekZa;
+    radek.appendChild(za);
+}
+
+//získá číselník z API a vykreslí formulář podle kódu tiskopisu v URL
+fetch('/api/ciselnik')
+    .then(odpoved => {
+        if (!odpoved.ok) {
+            throw new Error('Číselník se nepodařilo načíst');
+        }
+        return odpoved.json();
+    })
+    .then(ciselnik => {
+        const tiskopis = ciselnik.tiskopisy[kod];
+        vykresliTiskopis(ciselnik, tiskopis);
+        aktualizujPodminky(tiskopis)
+        document.getElementById("formular").addEventListener("change", () => aktualizujPodminky(tiskopis));
+    })
+    .catch(chyba => {
+        console.error(chyba);
+    });
