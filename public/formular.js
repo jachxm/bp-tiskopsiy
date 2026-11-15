@@ -1,6 +1,23 @@
 console.log("formular.js načten");
 const kod = new URLSearchParams(window.location.search).get('kod');
 
+function odeslatHodnoty(ciselnik,tiskopis) {
+    const hodnoty = {};
+    //console.log("odesílám hodnoty pro tiskopis:", tiskopis.kod);
+    for(const pole of tiskopis.pole){
+        if((ciselnik.pole[pole.poleId].typ !== "popis") && !document.getElementById("radek_" + pole.poleId).hidden){
+            hodnoty[pole.poleId] = hodnotaPole(pole.poleId);
+//            console.log("", pole.poleId, "=", hodnotaPole(pole.poleId));
+        }
+    }
+    const zprava = {
+        kod: tiskopis.kod,
+        hodnoty: hodnoty
+    };
+    console.log("odeslané hodnoty:", zprava);
+    return zprava;
+}
+
 //funkce vykreslí formulář podle kódu tiskopisu
 function vykresliTiskopis(ciselnik, tiskopis) {
     document.getElementById('nazev_tiskopisu').textContent = tiskopis.nazev;
@@ -83,6 +100,23 @@ for (const polozka of tiskopis.pole) {
         popisek.textContent = pole.popisek;
         radek.appendChild(popisek);
     }
+    if (pole.typ === 'datum') {
+        // Přidá popisek pod pole
+        const label = document.createElement('label');
+        label.textContent = pole.popisek + " ";
+        label.htmlFor = pole.id;
+
+        const input = document.createElement('input');
+        input.type = 'date';
+        input.id = pole.id;
+
+        radek.appendChild(label);
+        radek.appendChild(input);
+        pridejPopisekZa(radek, pole);
+    }
+
+
+
     formular.appendChild(radek);
 }
 }
@@ -128,6 +162,7 @@ fetch('/api/ciselnik')
         vykresliTiskopis(ciselnik, tiskopis);
         aktualizujPodminky(tiskopis)
         document.getElementById("formular").addEventListener("change", () => aktualizujPodminky(tiskopis));
+        document.getElementById("odeslat").addEventListener("click", () => odeslatHodnoty(ciselnik, tiskopis));
     })
     .catch(chyba => {
         console.error(chyba);
