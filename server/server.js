@@ -9,7 +9,7 @@ const TYPY = {
 }
 
 const SLOZKA_PUBLIC = path.join(__dirname, '..', 'public');
-const SOUBOR_CISELNKU = path.join(__dirname, '..','data', 'ciselnik.json');
+const SOUBOR_CISELNIKU = path.join(__dirname, '..','data', 'ciselnik.json');
 
 
 
@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
     console.log(req.method, req.url);
     const adresa = new URL(req.url, 'http://localhost').pathname;
 if (adresa === '/api/ciselnik'){
-fs.readFile(SOUBOR_CISELNKU, (err, data) => {
+fs.readFile(SOUBOR_CISELNIKU, (err, data) => {
 if (err) {
     console.log(err);
     res.writeHead(500);
@@ -25,12 +25,31 @@ if (err) {
     return;
 }
     console.log('Číselník načten');   
-    console.log('Hledám soubor:', SOUBOR_CISELNKU);
+    console.log('Hledám soubor:', SOUBOR_CISELNIKU);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(data);
 });
 return;
 }
+
+
+    if(req.method === 'POST' && adresa === '/api/odeslat'){
+        let telo = '';
+        req.on('data', cast => { telo += cast; });
+        req.on('end', () => {
+            try {
+                const zprava = JSON.parse(telo);
+                console.log('Přijata zpráva:', zprava);
+                res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ stav: "prijato" }));
+            }
+            catch (chyba) {
+                res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ stav: "chyba"}));
+            }
+        });
+        return;
+    }
 
 const nazev = adresa === '/' ? 'index.html' : adresa;
 const cesta = path.join(SLOZKA_PUBLIC, nazev);

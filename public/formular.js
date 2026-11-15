@@ -1,21 +1,80 @@
 console.log("formular.js načten");
 const kod = new URLSearchParams(window.location.search).get('kod');
 
-function odeslatHodnoty(ciselnik,tiskopis) {
-    const hodnoty = {};
-    //console.log("odesílám hodnoty pro tiskopis:", tiskopis.kod);
-    for(const pole of tiskopis.pole){
-        if((ciselnik.pole[pole.poleId].typ !== "popis") && !document.getElementById("radek_" + pole.poleId).hidden){
-            hodnoty[pole.poleId] = hodnotaPole(pole.poleId);
-//            console.log("", pole.poleId, "=", hodnotaPole(pole.poleId));
+function zkontrolujPole(pole, hodnota) {
+    if (pole.povinne && !hodnota) {
+        return  "pole je povinné.";
+    }
+    
+    if(pole.minDelka && hodnota.length < pole.minDelka) {
+        return "pole je příliš krátké.";
+    }
+
+    if(pole.maxDelka && hodnota.length > pole.maxDelka) {
+        return "pole je příliš dlouhé.";
+    }
+
+    if(pole.vzor && !new RegExp(pole.vzor).test(hodnota)) {
+        return "pole neodpovídá vzoru.";
+    }
+
+    return "";
+}
+
+function zkontrolujVsechnaPole(poleKOdeslani) {
+    let jeVsechnoSpravne = true;
+    for (const pole of poleKOdeslani) {
+        const radek = document.getElementById("radek_" + pole.id);
+        const stara = radek.querySelector(".chyba");
+        if (stara) stara.remove();
+
+        const chyba = zkontrolujPole(pole, hodnotaPole(pole.id));
+        if (chyba) {
+            jeVsechnoSpravne = false;
+            const chybaDiv = document.createElement("div");
+            chybaDiv.className = "chyba";
+            chybaDiv.textContent = chyba;
+            radek.appendChild(chybaDiv);
         }
     }
+    return jeVsechnoSpravne;
+}
+
+function odeslatHodnoty(viditelnaPole, tiskopis) {
+    const hodnoty = {};
+    console.log("odesílám hodnoty pro tiskopis:", viditelnaPole);
+    //console.log("odesílám hodnoty pro tiskopis:", tiskopis.kod);
+    for(const pole of viditelnaPole){
+        hodnoty[pole.id] = hodnotaPole(pole.id);
+}
     const zprava = {
         kod: tiskopis.kod,
         hodnoty: hodnoty
     };
-    console.log("odeslané hodnoty:", zprava);
-    return zprava;
+    
+    fetch('/api/odeslat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(zprava)
+    })
+        .then(odpoved => odpoved.json())
+        .then(vysledek => console.log("Odpověď serveru:", vysledek))
+        .catch(chyba => console.error("Chyba při odesílání:", chyba));
+    /*console.log("odeslané hodnoty:", zprava);
+    return zprava;*/
+}
+
+//pomocná funkce pro získání viditelných polí
+function ziskejViditelnaPole(ciselnik, tiskopis) {
+    const viditelne = [];
+    for(const polozka of tiskopis.pole){
+        const pole = ciselnik.pole[polozka.poleId];
+        const radek = document.getElementById("radek_" + pole.id);
+        if(pole.typ !== "popis" && !radek.hidden) viditelne.push(pole);
+    }
+    return viditelne;
 }
 
 //funkce vykreslí formulář podle kódu tiskopisu
@@ -162,7 +221,11 @@ fetch('/api/ciselnik')
         vykresliTiskopis(ciselnik, tiskopis);
         aktualizujPodminky(tiskopis)
         document.getElementById("formular").addEventListener("change", () => aktualizujPodminky(tiskopis));
-        document.getElementById("odeslat").addEventListener("click", () => odeslatHodnoty(ciselnik, tiskopis));
+        document.getElementById("odeslat").addEventListener("click", () => {
+            const poleKOdeslani = ziskejViditelnaPole(ciselnik, tiskopis);
+            if (!zkontrolujVsechnaPole(poleKOdeslani)) return; 
+        odeslatHodnoty(poleKOdeslani, tiskopis)
+    });
     })
     .catch(chyba => {
         console.error(chyba);
