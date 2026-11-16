@@ -87,6 +87,7 @@ function zpet() {
 }
 
 function potvrdit() {
+	document.getElementById('vysledek').hidden = true;
 	document.getElementById('potvrdit').disabled = true;
 	fetch('/api/odeslat', {
 		method: 'POST',
@@ -101,19 +102,25 @@ function potvrdit() {
 				document.getElementById('vysledek').textContent =
 					'Zpráva byla úspěšně odeslána. ID: ' + data.dmId;
 				document.getElementById('vysledek').hidden = false;
-				alert('Zpráva byla úspěšně odeslána.');
+				document.getElementById('vysledek').style.color = 'green';
+				document.getElementById('tlacitka').hidden = true;
+				document.getElementById('zpet').disabled = true;
 			} else {
 				console.error('Chyba při odesílání:', data);
 				document.getElementById('vysledek').textContent =
 					'Došlo k chybě při odesílání zprávy.';
 				document.getElementById('vysledek').hidden = false;
+				document.getElementById('vysledek').style.color = 'red';
 				document.getElementById('potvrdit').disabled = false;
 			}
 		})
 		.catch((error) => {
 			console.error('Chyba při odesílání:', error);
+			document.getElementById('vysledek').textContent =
+				'Došlo k chybě při odesílání zprávy.';
+			document.getElementById('vysledek').hidden = false;
+			document.getElementById('vysledek').style.color = 'red';
 			document.getElementById('potvrdit').disabled = false;
-			alert('Došlo k chybě při odesílání zprávy.');
 		});
 }
 
