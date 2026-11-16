@@ -34,7 +34,7 @@ return;
 }
 
 
-    if(req.method === 'POST' && adresa === '/api/odeslat'){
+    if(req.method === 'POST' && adresa === '/api/nahled'){
         let telo = '';
         req.on('data', cast => { telo += cast; });
         req.on('end', () => {

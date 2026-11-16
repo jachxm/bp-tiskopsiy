@@ -1,5 +1,6 @@
 console.log("formular.js načten");
 const kod = new URLSearchParams(window.location.search).get('kod');
+let zpravaKPotvrzeni = null;
 
 function zkontrolujPole(pole, hodnota) {
     if (pole.povinne && !hodnota) {
@@ -45,7 +46,6 @@ function zkontrolujVsechnaPole(poleKOdeslani) {
 function odeslatHodnoty(viditelnaPole, tiskopis) {
     const hodnoty = {};
     console.log("odesílám hodnoty pro tiskopis:", viditelnaPole);
-    //console.log("odesílám hodnoty pro tiskopis:", tiskopis.kod);
     for(const pole of viditelnaPole){
         hodnoty[pole.id] = hodnotaPole(pole.id);
 }
@@ -53,8 +53,7 @@ function odeslatHodnoty(viditelnaPole, tiskopis) {
         kod: tiskopis.kod,
         hodnoty: hodnoty
     };
-    
-    fetch('/api/odeslat', {
+    fetch('/api/nahled', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -62,10 +61,37 @@ function odeslatHodnoty(viditelnaPole, tiskopis) {
         body: JSON.stringify(zprava)
     })
         .then(odpoved => odpoved.json())
-        .then(vysledek => console.log("Odpověď serveru:", vysledek))
+        .then(vysledek => { 
+            if (vysledek.stav === "prijato") {
+                document.getElementById("formular").hidden = true;
+                document.getElementById("odeslat").hidden = true;
+                zpravaKPotvrzeni = zprava;
+                document.getElementById("nahled").textContent = vysledek.xml;
+                document.getElementById("nahled").hidden = false;
+                document.getElementById("potvrdit").hidden = false;
+                document.getElementById("zpet").hidden = false;
+            }
+        })
         .catch(chyba => console.error("Chyba při odesílání:", chyba));
-    /*console.log("odeslané hodnoty:", zprava);
-    return zprava;*/
+    
+}
+
+function zpet() {
+    document.getElementById("formular").hidden = false;
+    document.getElementById("odeslat").hidden = false;
+    document.getElementById("nahled").hidden = true;
+    document.getElementById("potvrdit").hidden = true;
+    document.getElementById("zpet").hidden = true;
+}
+
+function potvrdit() {
+    fetch('/api/odeslat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ stav: "potvrzeno", xml: zpravaKPotvrzeni })
+    })
 }
 
 //pomocná funkce pro získání viditelných polí
@@ -226,9 +252,18 @@ fetch('/api/ciselnik')
         document.getElementById("odeslat").addEventListener("click", () => {
             const poleKOdeslani = ziskejViditelnaPole(ciselnik, tiskopis);
             if (!zkontrolujVsechnaPole(poleKOdeslani)) return; 
+        
+        
         odeslatHodnoty(poleKOdeslani, tiskopis)
     });
+    document.getElementById("zpet").addEventListener("click", () => {
+            zpet();
+        });
+        document.getElementById("potvrdit").addEventListener("click", () => {
+            potvrdit();
+        });
+
     })
     .catch(chyba => {
         console.error(chyba);
-    });
+    })

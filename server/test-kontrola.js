@@ -32,7 +32,7 @@ console.log(zprava)
 /*
 
 Ruční test serveru z konzole prohlížeče:  otevřít http://localhost:3000, F12, Console, a vložit:
-fetch('/api/odeslat', {
+fetch('/api/nahled', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ kod: 'ZAD03', hodnoty: {} })

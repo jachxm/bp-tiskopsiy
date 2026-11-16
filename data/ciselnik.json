@@ -388,6 +388,23 @@
           "poleId": "datum"
         }
       ]
+    },
+    "TEST1": {
+      "kod": "TEST1",
+      "nazev": "Testovací tiskopis",
+      "vydani": "prosinec 2026",
+      "vysvetlivkyUrl": "https://example.com/vysvetlivky/TEST1",
+      "pole": [
+        {
+          "poleId": "jmeno"
+        },
+        {
+          "poleId": "rodneCislo"
+        },
+        {
+          "poleId": "datum"
+        }
+      ]
     }
   }
 }
