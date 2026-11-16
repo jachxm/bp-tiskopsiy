@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
 				});
 				const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
-				const vysledek = await odesliDoDatovky(pdf, xml);
+				const vysledek = await odesliDoDatovky(pdf, xml, zprava.kod);
 				console.log('Výsledek odeslání do datovky:', vysledek);
 				res.end(
 					JSON.stringify({
