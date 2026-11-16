@@ -123,13 +123,19 @@
       "typ": "text",
       "povinne": true,
       "prvekXml": "idKlienta",
-      "popisekZa": "Rozsah oprávnění pro Klienta i další osoby (dále jen „Uživatel“) stanoví Klient u každého Uživatele zvlášť v dokumentu Uživatelské oprávnění.",
       "minDelka": 4,
       "maxDelka": 4,
       "vzor": "^[A-Z]\\d{3}$"
     },
     "txtZAD01_2": {
       "id": "txtZAD01_2",
+      "popisek": "Rozsah oprávnění pro Klienta i další osoby (dále jen „Uživatel“) stanoví Klient u každého Uživatele zvlášť v dokumentu Uživatelské oprávnění.",
+      "typ": "popis",
+      "povinne": false,
+      "prvekXml": ""
+    },
+    "txtZAD01_3": {
+      "id": "txtZAD01_3",
       "popisek": "Klient stanoví následující způsob autorizace Dávek s příkazy v XYZ internetovém bankovnictví:",
       "typ": "popis",
       "povinne": false,
@@ -152,8 +158,8 @@
         }
       ]
     },
-    "txtZAD01_3": {
-      "id": "txtZAD01_3",
+    "txtZAD01_4": {
+      "id": "txtZAD01_4",
       "popisek": "Autorizačním SMS kódem (bez elektronického podpisu) můžete autorizovat příkazy pouze do výše denního limitu. Výši denního limitu naleznete v internetovém bankovnictví XYZ v nastavení klienta.",
       "typ": "popis",
       "povinne": false,
@@ -297,14 +303,17 @@
           "poleId": "txtZAD01_2"
         },
         {
-          "poleId": "zpusobAutorizace"
-        },
-        {
           "poleId": "txtZAD01_3",
           "zobrazitPokud": {
             "poleId": "zpusobAutorizace",
             "hodnota": "smsNeboPodpis"
           }
+        },
+        {
+          "poleId": "zpusobAutorizace"
+        },
+        {
+          "poleId": "txtZAD01_4"
         },
         {
           "poleId": "datum"
