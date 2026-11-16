@@ -12,7 +12,7 @@ txtZAD01_1;Klient tímto žádá o aktivaci internetového bankovnictví pro vý
 idKlienta;Identifikační kód klienta:;;text;ano;4;4;^[A-Z]\d{3}$;idKlienta
 txtZAD01_2;Rozsah oprávnění pro Klienta i další osoby (dále jen „Uživatel“) stanoví Klient u každého Uživatele zvlášť v dokumentu Uživatelské oprávnění.;;popis;;;;;
 txtZAD01_3;Klient stanoví následující způsob autorizace Dávek s příkazy v XYZ internetovém bankovnictví:;;popis;;;;;
-zpusobAutorizace;Způsob autorizace;;radio;ano;;;;zpusobAutorizace
+zpusobAutorizace;Způsob autorizace:;;radio;ano;;;;zpusobAutorizace
 txtZAD01_4;Autorizačním SMS kódem (bez elektronického podpisu) můžete autorizovat příkazy pouze do výše denního limitu. Výši denního limitu naleznete v internetovém bankovnictví XYZ v nastavení klienta.;;popis;;;;;
 datum;Datum:;;datum;ano;;;;datumVyplneni
 nazevKlienta;Název klienta:;;text;ano;;140;;nazevKlienta

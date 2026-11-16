@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+    <link rel="stylesheet" href="styl.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulář</title>
 </head>
 <body>
+<a href="index.html" id="zpet-na-seznam">← Zpět na seznam tiskopisů</a>
 <h1 id="nazev_tiskopisu"></h1>
 <form id="formular"></form>
 <button id="odeslat">Odeslat</button>
 <pre id="nahled" hidden></pre>
+<p id="vysledek" hidden></p>
 <iframe id="nahledPdf" width="100%" height="600" hidden align="center"></iframe>
 <div id="tlacitka" align="right" hidden>
 <button id="potvrdit">Potvrdit</button>

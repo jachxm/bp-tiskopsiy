@@ -2,38 +2,63 @@
 const https = require('https');
 
 function odesliDoDatovky(pdf, xml, kod) {
-        const telo = sestavZpravu(pdf, xml, kod);
-        return new Promise((resolve, reject) => {
-            const adresa = new URL(process.env.DS_URL);               
-            const prihlaseni = Buffer.from(`${process.env.DS_JMENO}:${process.env.DS_HESLO}`).toString('base64');
-            const pozadavek = https.request(adresa, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'text/xml; charset=utf-8',
-                    'Content-Length': Buffer.byteLength(telo),
-                    'Authorization': "Basic " + prihlaseni,
-                }
-            }, (odpoved) => {
-                let odpovedTelo = '';
-                odpoved.on('data', (chunk) => {
-                    odpovedTelo += chunk;
-                });
-                odpoved.on('end', () => {
-                    console.log("Odpověď z datové schránky:", odpoved.statusCode, odpoved.statusMessage);
-                    resolve(odpovedTelo);
-                });
-            });
+	const telo = sestavZpravu(pdf, xml, kod);
+	return new Promise((resolve, reject) => {
+		const adresa = new URL(process.env.DS_URL);
+		const prihlaseni = Buffer.from(
+			`${process.env.DS_JMENO}:${process.env.DS_HESLO}`,
+		).toString('base64');
+		const pozadavek = https.request(
+			adresa,
+			{
+				method: 'POST',
+				headers: {
+					'Content-Type': 'text/xml; charset=utf-8',
+					'Content-Length': Buffer.byteLength(telo),
+					Authorization: 'Basic ' + prihlaseni,
+				},
+			},
+			(odpoved) => {
+				let odpovedTelo = '';
+				odpoved.on('data', (chunk) => {
+					odpovedTelo += chunk;
+				});
+				odpoved.on('end', () => {
+					if (odpoved.statusCode !== 200) {
+						reject(new Error('Datovka vrátila HTTP ' + odpoved.statusCode));
+						return;
+					}
+					const kodShoda = odpovedTelo.match(/<(?:\w+:)?dmStatusCode>(.*?)</);
+					const zpravaShoda = odpovedTelo.match(
+						/<(?:\w+:)?dmStatusMessage>(.*?)</,
+					);
+					const idShoda = odpovedTelo.match(/<(?:\w+:)?dmID>(.*?)</);
 
-            pozadavek.on('error', reject);
-            pozadavek.write(telo);
-            pozadavek.end();
-    });
+					const stav = kodShoda ? kodShoda[1] : '';
+					if (stav !== '0000') {
+						reject(
+							new Error(
+								'Datovka vrátila chybu ' +
+									stav +
+									': ' +
+									(zpravaShoda ? zpravaShoda[1] : ''),
+							),
+						);
+						return;
+					}
+					resolve(idShoda ? idShoda[1] : '');
+				});
+			},
+		);
+
+		pozadavek.on('error', reject);
+		pozadavek.write(telo);
+		pozadavek.end();
+	});
 }
 
-
-
 function sestavZpravu(pdf, xml, kod) {
-	return`
+	return `
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
 <soapenv:Body>
     <p:CreateMessage xmlns:p="http://isds.czechpoint.cz/v20"

@@ -83,6 +83,7 @@ function zpet() {
 	document.getElementById('odeslat').hidden = false;
 	document.getElementById('nahledPdf').hidden = true;
 	document.getElementById('tlacitka').hidden = true;
+	document.getElementById('vysledek').hidden = true;
 }
 
 function potvrdit() {
@@ -97,14 +98,18 @@ function potvrdit() {
 		.then((response) => response.json())
 		.then((data) => {
 			if (data.stav === 'odeslano') {
-				console.log(data);
+				document.getElementById('vysledek').textContent =
+					'Zpráva byla úspěšně odeslána. ID: ' + data.dmId;
+				document.getElementById('vysledek').hidden = false;
 				alert('Zpráva byla úspěšně odeslána.');
 			} else {
 				console.error('Chyba při odesílání:', data);
-				alert('Došlo k chybě při odesílání zprávy.');
+				document.getElementById('vysledek').textContent =
+					'Došlo k chybě při odesílání zprávy.';
+				document.getElementById('vysledek').hidden = false;
 				document.getElementById('potvrdit').disabled = false;
 			}
-        })
+		})
 		.catch((error) => {
 			console.error('Chyba při odesílání:', error);
 			document.getElementById('potvrdit').disabled = false;
@@ -178,6 +183,7 @@ function vykresliTiskopis(ciselnik, tiskopis) {
 
 		if (pole.typ === 'radio') {
 			const popisek = document.createElement('div');
+			popisek.className = 'popis';
 			popisek.textContent = pole.popisek;
 			radek.appendChild(popisek);
 			for (const moznost of pole.hodnoty) {
@@ -190,10 +196,12 @@ function vykresliTiskopis(ciselnik, tiskopis) {
 				radio.value = moznost.kod;
 
 				const label = document.createElement('label');
+				label.className = 'radio';
 				label.textContent = moznost.nazev;
 				label.htmlFor = id;
 
 				const volba = document.createElement('div');
+				volba.className = 'radio';
 				volba.appendChild(radio);
 				volba.appendChild(label);
 				radek.appendChild(volba);
@@ -203,6 +211,7 @@ function vykresliTiskopis(ciselnik, tiskopis) {
 		if (pole.typ === 'popis') {
 			// Přidá popisek pod pole
 			const popisek = document.createElement('div');
+			popisek.className = 'popis';
 			popisek.textContent = pole.popisek;
 			radek.appendChild(popisek);
 		}

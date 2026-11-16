@@ -1,0 +1,229 @@
+/* Společný styl aplikace (index.html a formular.html) */
+
+:root {
+    --modra: #1a3a6e;
+    --modra-svetla: #e8eef8;
+    --text: #222;
+    --sedá: #6b7280;
+    --ramecek: #b7bcc6;
+    --chyba: #b00020;
+    --pozadi: #f4f6fa;
+}
+
+/* Atribut hidden musí vždy skrýt prvek, i když má vlastní display */
+[hidden] {
+    display: none !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Modrý pruh nahoře stejně jako ve vygenerovaném PDF */
+html {
+    border-top: 12px solid var(--modra);
+}
+
+body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--pozadi);
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    padding-bottom: .5rem;
+    font-size: 1.5rem;
+    color: var(--modra);
+    border-bottom: 2px solid var(--modra);
+}
+
+/* Seznam tiskopisů na úvodní stránce */
+#seznam-tiskopisu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#seznam-tiskopisu li {
+    margin-bottom: .6rem;
+}
+
+#seznam-tiskopisu a {
+    display: block;
+    padding: .8rem 1rem;
+    color: var(--modra);
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--ramecek);
+    border-radius: 6px;
+}
+
+#seznam-tiskopisu a:hover,
+#seznam-tiskopisu a:focus {
+    background: var(--modra-svetla);
+    border-color: var(--modra);
+}
+
+/* Formulář */
+#formular {
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--ramecek);
+    border-radius: 8px;
+}
+
+#formular > div {
+    margin-bottom: 1.1rem;
+}
+
+#formular label {
+    display: inline-block;
+    min-width: 230px;
+    margin-right: .5rem;
+    font-weight: 600;
+}
+
+#formular p {
+    margin: 0 0 .5rem;
+    text-align: justify;
+}
+
+#formular input[type="text"],
+#formular input[type="date"],
+#formular select {
+    padding: .45rem .6rem;
+    font: inherit;
+    border: 1px solid var(--ramecek);
+    border-radius: 4px;
+    background: #fff;
+}
+
+#formular input[type="text"] {
+    width: 280px;
+    max-width: 100%;
+}
+
+#formular input:focus,
+#formular select:focus {
+    outline: 2px solid var(--modra);
+    outline-offset: 1px;
+}
+
+/* Přepínače (radio): popisky u nich nemají být širokou hlavičkou řádku */
+#formular input[type="radio"] {
+    margin-right: .35rem;
+}
+
+#formular input[type="radio"] + label,
+#formular label:has(input[type="radio"]) {
+    min-width: 0;
+    margin-right: 1.2rem;
+    font-weight: 400;
+}
+
+/* Chybové hlášky pod poli (odsazené na úroveň vstupního pole) */
+.chyba {
+    margin-top: .3rem;
+    margin-left: calc(230px + .5rem);
+    font-size: .85rem;
+    color: var(--chyba);
+}
+
+/* Tlačítka */
+button {
+    padding: .55rem 1.3rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--modra);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #12294f;
+}
+
+button:disabled {
+    background: var(--sedá);
+    cursor: not-allowed;
+}
+
+/* Zpět je méně výrazné než Potvrdit */
+#zpet {
+    color: var(--modra);
+    background: #fff;
+    border: 1px solid var(--modra);
+}
+
+#zpet:hover {
+    background: var(--modra-svetla);
+}
+
+/* Odeslat je vpravo pod formulářem, stejně jako řada Zpět a Potvrdit */
+#odeslat {
+    display: block;
+    margin: 1rem 0 0 auto;
+}
+
+/* Řádek s tlačítky Zpět a Potvrdit pod náhledem */
+#potvrdit,
+#zpet {
+    margin-left: .5rem;
+}
+
+/* Náhled PDF a XML */
+#nahledPdf {
+    display: block;
+    width: 100%;
+    height: 650px;
+    margin-bottom: 1rem;
+    background: #fff;
+    border: 1px solid var(--ramecek);
+    border-radius: 4px;
+}
+
+#nahled {
+    padding: 1rem;
+    overflow: auto;
+    font-size: .85rem;
+    background: #fff;
+    border: 1px solid var(--ramecek);
+}
+
+#zpet-na-seznam {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--modra);
+    text-decoration: none;
+}
+
+#zpet-na-seznam:hover {
+    text-decoration: underline;
+}
+
+.popis {
+    font-weight: 600;
+}
+
+
+
+/* Úzké obrazovky */
+@media (max-width: 600px) {
+    #formular label {
+        display: block;
+        min-width: 0;
+        margin-bottom: .25rem;
+    }
+
+    .chyba {
+        margin-left: 0;
+    }
+}

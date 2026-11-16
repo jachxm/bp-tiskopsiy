@@ -143,7 +143,7 @@
     },
     "zpusobAutorizace": {
       "id": "zpusobAutorizace",
-      "popisek": "Způsob autorizace",
+      "popisek": "Způsob autorizace:",
       "typ": "radio",
       "povinne": true,
       "prvekXml": "zpusobAutorizace",
@@ -303,17 +303,17 @@
           "poleId": "txtZAD01_2"
         },
         {
-          "poleId": "txtZAD01_3",
-          "zobrazitPokud": {
-            "poleId": "zpusobAutorizace",
-            "hodnota": "smsNeboPodpis"
-          }
+          "poleId": "txtZAD01_3"
         },
         {
           "poleId": "zpusobAutorizace"
         },
         {
-          "poleId": "txtZAD01_4"
+          "poleId": "txtZAD01_4",
+          "zobrazitPokud": {
+            "poleId": "zpusobAutorizace",
+            "hodnota": "smsNeboPodpis"
+          }
         },
         {
           "poleId": "datum"

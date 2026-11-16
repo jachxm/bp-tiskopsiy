@@ -12,7 +12,6 @@ const { zkontrolujZpravu, oriznoutHodnoty } = require('./kontrola');
 const { vytvorXml } = require('./xml');
 const { vytvorPdf } = require('./pdf');
 const { odesliDoDatovky } = require('./datovka');
-
 const ciselnik = JSON.parse(fs.readFileSync(SOUBOR_CISELNIKU, 'utf8'));
 
 const server = http.createServer((req, res) => {
@@ -52,20 +51,22 @@ const server = http.createServer((req, res) => {
 					return;
 				}
 				console.log('Přijata zpráva:', zprava);
-				res.writeHead(200, {
-					'Content-Type': 'application/json; charset=utf-8',
-				});
 				const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
 				const vysledek = await odesliDoDatovky(pdf, xml, zprava.kod);
 				console.log('Výsledek odeslání do datovky:', vysledek);
+				res.writeHead(200, {
+					'Content-Type': 'application/json; charset=utf-8',
+				});
 				res.end(
 					JSON.stringify({
 						stav: 'odeslano',
+						dmId: vysledek,
 					}),
 				);
 			} catch (chyba) {
-				res.writeHead(400, {
+				console.error('Chyba při odesílání do datovky:', chyba.message);
+				res.writeHead(502, {
 					'Content-Type': 'application/json; charset=utf-8',
 				});
 				res.end(JSON.stringify({ stav: 'chyba' }));
@@ -92,11 +93,11 @@ const server = http.createServer((req, res) => {
 					return;
 				}
 				console.log('Přijata zpráva:', zprava);
+				const xml = vytvorXml(zprava, ciselnik);
+				const pdf = await vytvorPdf(zprava, ciselnik);
 				res.writeHead(200, {
 					'Content-Type': 'application/json; charset=utf-8',
 				});
-				const xml = vytvorXml(zprava, ciselnik);
-				const pdf = await vytvorPdf(zprava, ciselnik);
 				res.end(
 					JSON.stringify({
 						stav: 'prijato',
