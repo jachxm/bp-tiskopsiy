@@ -1,7 +1,16 @@
 module.exports = {
     viditelnaPole,
     zkontrolujZpravu,
+    oriznoutHodnoty
   };
+
+function oriznoutHodnoty(zprava){
+    for (const key of Object.keys(zprava.hodnoty)) {
+        if (typeof zprava.hodnoty[key] === 'string') {
+            zprava.hodnoty[key] = zprava.hodnoty[key].trim();
+        }
+    }
+}
 
 function viditelnaPole(zprava, ciselnik) {
     const tiskopis = ciselnik.tiskopisy[zprava.kod];

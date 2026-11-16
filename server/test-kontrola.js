@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { zkontrolujZpravu } = require('./kontrola');
+const { vytvorXml } = require('./xml');
 
 const ciselnik = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'data', 'ciselnik.json'), 'utf8')
@@ -21,8 +22,12 @@ const zprava = {
 }
 
 
+//console.log(vytvorXml(zprava, ciselnik));
 
-console.log(zkontrolujZpravu(zprava, ciselnik));
+//console.log("kontrola zprávy")
+//console.log(zkontrolujZpravu(zprava, ciselnik));
+console.log(zprava)
+
 
 /*
 

@@ -8,7 +8,8 @@ const TYPY = {
 ".css": "text/css; charset=utf-8",
 ".js": "text/javascript; charset=utf-8",
 }
-const { zkontrolujZpravu } = require('./kontrola');
+const { zkontrolujZpravu, oriznoutHodnoty } = require('./kontrola');
+const { vytvorXml } = require('./xml');
 const ciselnik = JSON.parse(fs.readFileSync(SOUBOR_CISELNIKU, 'utf8')
 );
 
@@ -39,6 +40,7 @@ return;
         req.on('end', () => {
             try {
                 const zprava = JSON.parse(telo);
+                oriznoutHodnoty(zprava);
                 const chyby = zkontrolujZpravu(zprava, ciselnik);
                 if(chyby.length > 0) {
                     res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -47,8 +49,10 @@ return;
                 }
                 console.log('Přijata zpráva:', zprava);
                 res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-                res.end(JSON.stringify({ stav: "prijato" }));
+                const xml = vytvorXml(zprava, ciselnik);
+                res.end(JSON.stringify({ stav: "prijato", xml: xml }));
             }
+            
             catch (chyba) {
                 res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
                 res.end(JSON.stringify({ stav: "chyba"}));

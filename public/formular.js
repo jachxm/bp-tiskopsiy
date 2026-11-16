@@ -196,7 +196,7 @@ function aktualizujPodminky(tiskopis) {
 //získá hodnotu pole podle jeho id, pro textové a select pole vrací hodnotu, pro radio vrací hodnotu vybraného radio buttonu
 function hodnotaPole(poleId) {
   const prvek = document.getElementById(poleId);
-  if (prvek) return prvek.value;
+  if (prvek) return prvek.value.trim();
 
   const vybrane = document.querySelector('input[name="' + poleId + '"]:checked');
   return vybrane ? vybrane.value : '';
