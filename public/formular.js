@@ -5,6 +5,8 @@ function zkontrolujPole(pole, hodnota) {
     if (pole.povinne && !hodnota) {
         return  "pole je povinné.";
     }
+
+    if (hodnota === "") { return ""; }
     
     if(pole.minDelka && hodnota.length < pole.minDelka) {
         return "pole je příliš krátké.";

@@ -1,16 +1,16 @@
 const http = require('http');
 const path = require('path');
 const fs = require('fs');
-
+const SLOZKA_PUBLIC = path.join(__dirname, '..', 'public');
+const SOUBOR_CISELNIKU = path.join(__dirname, '..','data', 'ciselnik.json');
 const TYPY = {
 ".html": "text/html; charset=utf-8",
 ".css": "text/css; charset=utf-8",
 ".js": "text/javascript; charset=utf-8",
 }
-
-const SLOZKA_PUBLIC = path.join(__dirname, '..', 'public');
-const SOUBOR_CISELNIKU = path.join(__dirname, '..','data', 'ciselnik.json');
-
+const { zkontrolujZpravu } = require('./kontrola');
+const ciselnik = JSON.parse(fs.readFileSync(SOUBOR_CISELNIKU, 'utf8')
+);
 
 
 const server = http.createServer((req, res) => {
@@ -39,6 +39,12 @@ return;
         req.on('end', () => {
             try {
                 const zprava = JSON.parse(telo);
+                const chyby = zkontrolujZpravu(zprava, ciselnik);
+                if(chyby.length > 0) {
+                    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+                    res.end(JSON.stringify({ stav: "chyba", chyby }));
+                    return;
+                }
                 console.log('Přijata zpráva:', zprava);
                 res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
                 res.end(JSON.stringify({ stav: "prijato" }));
