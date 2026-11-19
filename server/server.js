@@ -18,18 +18,8 @@ const server = http.createServer((req, res) => {
 	console.log(req.method, req.url);
 	const adresa = new URL(req.url, 'http://localhost').pathname;
 	if (adresa === '/api/ciselnik') {
-		fs.readFile(SOUBOR_CISELNIKU, (err, data) => {
-			if (err) {
-				console.log(err);
-				res.writeHead(500);
-				res.end('Číselník nelze načíst');
-				return;
-			}
-			console.log('Číselník načten');
-			console.log('Hledám soubor:', SOUBOR_CISELNIKU);
-			res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-			res.end(data);
-		});
+		res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+		res.end(JSON.stringify(ciselnik));
 		return;
 	}
 
@@ -93,7 +83,7 @@ const server = http.createServer((req, res) => {
 					return;
 				}
 				console.log('Přijata zpráva:', zprava);
-				const xml = vytvorXml(zprava, ciselnik);
+				//const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
 				res.writeHead(200, {
 					'Content-Type': 'application/json; charset=utf-8',
@@ -101,7 +91,7 @@ const server = http.createServer((req, res) => {
 				res.end(
 					JSON.stringify({
 						stav: 'prijato',
-						xml: xml,
+						//xml: xml,
 						pdf: pdf.toString('base64'),
 					}),
 				);

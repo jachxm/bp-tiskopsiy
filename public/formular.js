@@ -3,6 +3,7 @@ const kod = new URLSearchParams(window.location.search).get('kod');
 let zpravaKPotvrzeni = null;
 
 function zkontrolujPole(pole, hodnota) {
+	console.log(pole)
 	if (pole.povinne && !hodnota) {
 		return 'pole je povinné.';
 	}
@@ -27,6 +28,7 @@ function zkontrolujPole(pole, hodnota) {
 }
 
 function zkontrolujVsechnaPole(poleKOdeslani) {
+	console.log(poleKOdeslani)
 	let jeVsechnoSpravne = true;
 	for (const pole of poleKOdeslani) {
 		const radek = document.getElementById('radek_' + pole.id);
@@ -171,12 +173,7 @@ function vykresliTiskopis(ciselnik, tiskopis) {
 			select.appendChild(vyzva);
 
 			select.id = pole.id;
-			console.log(
-				'Vytvářím select pro pole:',
-				pole.id,
-				's možnostmi:',
-				pole.hodnoty,
-			);
+
 			for (const moznost of pole.hodnoty) {
 				const option = document.createElement('option');
 				option.value = moznost.kod;

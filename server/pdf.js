@@ -34,10 +34,12 @@ function vytvorPdf(zprava, ciselnik) {
 			.stroke();
             doc.moveDown();
 
+		// Vytvoření nadpisu
         doc.font('tucne').fontSize(16);
 		doc.text(tiskopis.nazev, { align: 'center'});
 		doc.font('normal').fontSize(12);
 		doc.moveDown();
+		//procházení polí a výpis jejich popisu a hodnot do PDF
 		for (const polozka of viditelnaPole(zprava, ciselnik)) {
 			const pole = ciselnik.pole[polozka.poleId];
 
