@@ -26,9 +26,7 @@ const zprava = {
 
 //console.log("kontrola zprávy")
 //console.log(zkontrolujZpravu(zprava, ciselnik));
-console.log(zprava)
-
-
+//console.log(zprava)
 /*
 
 Ruční test serveru z konzole prohlížeče:  otevřít http://localhost:3000, F12, Console, a vložit:

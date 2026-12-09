@@ -27,16 +27,17 @@ function vytvorPdf(zprava, ciselnik) {
 		doc.on('error', reject);
 
 		const caraY = doc.y - 20;
-		doc.strokeColor('#2e3e96')
+		doc
+			.strokeColor('#2e3e96')
 			.lineWidth(10)
 			.moveTo(doc.page.margins.left, caraY)
 			.lineTo(doc.page.width - doc.page.margins.right, caraY)
 			.stroke();
-            doc.moveDown();
+		doc.moveDown();
 
 		// Vytvoření nadpisu
-        doc.font('tucne').fontSize(16);
-		doc.text(tiskopis.nazev, { align: 'center'});
+		doc.font('tucne').fontSize(16);
+		doc.text(tiskopis.nazev, { align: 'center' });
 		doc.font('normal').fontSize(12);
 		doc.moveDown();
 		//procházení polí a výpis jejich popisu a hodnot do PDF
@@ -56,13 +57,13 @@ function vytvorPdf(zprava, ciselnik) {
 				if (moznost) zobrazenaHodnota = moznost.nazev;
 			}
 
-            if (pole.typ === 'datum') {
-				zobrazenaHodnota = new Date(zobrazenaHodnota).toLocaleDateString('cs-CZ');
+			if (pole.typ === 'datum') {
+				zobrazenaHodnota = new Date(zobrazenaHodnota).toLocaleDateString(
+					'cs-CZ',
+				);
 			}
 
-			doc.text(
-				`${pole.popisek} ${zobrazenaHodnota}`.trim(),
-			);
+			doc.text(`${pole.popisek} ${zobrazenaHodnota}`.trim());
 			doc.moveDown();
 		}
 
@@ -72,18 +73,19 @@ function vytvorPdf(zprava, ciselnik) {
 			doc.font('normal').fontSize(10);
 			const patickaY = doc.page.height - doc.page.margins.bottom - 28;
 			doc.fillColor('#2e3e96');
-            doc.text(
-				'adresa: sadasdasdasdad, tel: 123456789\n' +
-					'datová schránka: asdasdas, Banka abc',
+			doc.text(
+				'adresa: Ukázková 1, Praha, tel: 123456789\n' +
+					'datová schránka: asdas, Banka abc',
 				doc.page.margins.left,
 				patickaY,
 				{
 					align: 'justify',
 					width:
-						(doc.page.width - doc.page.margins.left - doc.page.margins.right) / 2,
-				}
+						(doc.page.width - doc.page.margins.left - doc.page.margins.right) /
+						2,
+				},
 			);
-            doc.fillColor("black");
+			doc.fillColor('black');
 			doc.text(
 				`${tiskopis.kod}\n ${tiskopis.vydani}`,
 				doc.page.margins.left,
@@ -93,7 +95,7 @@ function vytvorPdf(zprava, ciselnik) {
 					width:
 						doc.page.width - doc.page.margins.left - doc.page.margins.right,
 					lineBreak: false,
-				}
+				},
 			);
 		}
 

@@ -3,7 +3,6 @@ const kod = new URLSearchParams(window.location.search).get('kod');
 let zpravaKPotvrzeni = null;
 
 function zkontrolujPole(pole, hodnota) {
-	console.log(pole)
 	if (pole.povinne && !hodnota) {
 		return 'pole je povinné.';
 	}
@@ -28,7 +27,6 @@ function zkontrolujPole(pole, hodnota) {
 }
 
 function zkontrolujVsechnaPole(poleKOdeslani) {
-	console.log(poleKOdeslani)
 	let jeVsechnoSpravne = true;
 	for (const pole of poleKOdeslani) {
 		const radek = document.getElementById('radek_' + pole.id);
@@ -49,7 +47,6 @@ function zkontrolujVsechnaPole(poleKOdeslani) {
 
 function odeslatHodnoty(viditelnaPole, tiskopis) {
 	const hodnoty = {};
-	console.log('odesílám hodnoty pro tiskopis:', viditelnaPole);
 	for (const pole of viditelnaPole) {
 		hodnoty[pole.id] = hodnotaPole(pole.id);
 	}

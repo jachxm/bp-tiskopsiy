@@ -40,7 +40,6 @@ const server = http.createServer((req, res) => {
 					res.end(JSON.stringify({ stav: 'chyba', chyby }));
 					return;
 				}
-				console.log('Přijata zpráva:', zprava);
 				const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
 				const vysledek = await odesliDoDatovky(pdf, xml, zprava.kod);
@@ -82,7 +81,6 @@ const server = http.createServer((req, res) => {
 					res.end(JSON.stringify({ stav: 'chyba', chyby }));
 					return;
 				}
-				console.log('Přijata zpráva:', zprava);
 				//const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
 				res.writeHead(200, {
