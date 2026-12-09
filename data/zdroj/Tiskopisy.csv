@@ -1,4 +1,4 @@
 ﻿kod;nazev;vydani;vysvetlivkyUrl;ddProvozniUtvar;jmeno;prijmeni;rodneCislo;ddUcty;ucet1;ucet2;ucet3;ucet4;txtZAD01_1;idKlienta;txtZAD01_2;txtZAD01_3;zpusobAutorizace;txtZAD01_4;datum;nazevKlienta;pro;ico;txtZAD02_1;prihlasovani;telCislo;denniLimit;txtZAD03_1
-ZAD01;Nastavení XYZ internetového bankovnictví klienta;prosinec 2006;https://example.com/vysvetlivky/ZAD01;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;;;;;;;;
+ZAD01;Nastavení XYZ internetového bankovnictví klienta;prosinec 2026;https://example.com/vysvetlivky/ZAD01;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;;;;;;;;
 ZAD02;Žádost o zablokování mobilního telefonu pro přihlašování do XYZ;prosinec 2026;https://example.com/vysvetlivky/ZAD02;1;9;;;;;;;;;5;;;;;10;2;3;4;6;7;8;;
-ZAD03;Žádost o změnu denního limitu;prosinec 2006;https://example.com/vysvetlivky/ZAD03;1;2;3;4;;;;;;;5;;;;;8;;;;;;;6;7
+ZAD03;Žádost o změnu denního limitu;prosinec 2026;https://example.com/vysvetlivky/ZAD03;1;2;3;4;;;;;;;5;;;;;8;;;;;;;6;7
