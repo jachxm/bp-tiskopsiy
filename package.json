@@ -1,10 +1,11 @@
 {
   "name": "bp-tiskopsiy",
   "version": "1.0.0",
-  "description": "ahoj",
+  "description": "Webová aplikace pro vyplňování tiskopisů (bakalářská práce)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --env-file=server/.env server/server.js"
   },
   "keywords": [],
   "author": "",

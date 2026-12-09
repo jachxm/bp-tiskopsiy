@@ -1,4 +1,3 @@
-console.log('formular.js načten');
 const kod = new URLSearchParams(window.location.search).get('kod');
 let zpravaKPotvrzeni = null;
 

@@ -15,7 +15,6 @@ const { odesliDoDatovky } = require('./datovka');
 const ciselnik = JSON.parse(fs.readFileSync(SOUBOR_CISELNIKU, 'utf8'));
 
 const server = http.createServer((req, res) => {
-	console.log(req.method, req.url);
 	const adresa = new URL(req.url, 'http://localhost').pathname;
 	if (adresa === '/api/ciselnik') {
 		res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -81,7 +80,6 @@ const server = http.createServer((req, res) => {
 					res.end(JSON.stringify({ stav: 'chyba', chyby }));
 					return;
 				}
-				//const xml = vytvorXml(zprava, ciselnik);
 				const pdf = await vytvorPdf(zprava, ciselnik);
 				res.writeHead(200, {
 					'Content-Type': 'application/json; charset=utf-8',
@@ -89,7 +87,6 @@ const server = http.createServer((req, res) => {
 				res.end(
 					JSON.stringify({
 						stav: 'prijato',
-						//xml: xml,
 						pdf: pdf.toString('base64'),
 					}),
 				);
@@ -114,17 +111,15 @@ const server = http.createServer((req, res) => {
 	fs.readFile(cesta, (err, data) => {
 		if (err) {
 			res.writeHead(404);
-			console.log('Soubor nenalezen:', cesta);
 			res.end('Nenalezeno');
 			return;
 		}
 		const typ = TYPY[path.extname(cesta)] || 'application/octet-stream';
-		console.log('Odesílám soubor:', cesta, 'typ:', typ);
 		res.writeHead(200, { 'Content-Type': typ });
 		res.end(data);
 	});
 });
 
 server.listen(3000, () => {
-	console.log('Server běží na http://localhost:3000, ahoj');
+	console.log('Server běží na http://localhost:3000');
 });
